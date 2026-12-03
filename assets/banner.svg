@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1e"/>
+      <stop offset="50%" stop-color="#111a33"/>
+      <stop offset="100%" stop-color="#0b1326"/>
+    </linearGradient>
+    <linearGradient id="lineGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lineGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="300" fill="url(#bgGrad)" rx="12"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.5">
+    <line x1="0" y1="60" x2="1200" y2="60"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="200" y1="0" x2="200" y2="300"/>
+    <line x1="400" y1="0" x2="400" y2="300"/>
+    <line x1="600" y1="0" x2="600" y2="300"/>
+    <line x1="800" y1="0" x2="800" y2="300"/>
+    <line x1="1000" y1="0" x2="1000" y2="300"/>
+  </g>
+
+  <!-- Animated Network Traffic Waves (Background Layer) -->
+  <path d="M 0 220 Q 200 160, 400 210 T 800 190 T 1200 220" fill="none" stroke="url(#lineGrad1)" stroke-width="2.5">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite"
+      values="M 0 220 Q 200 160, 400 210 T 800 190 T 1200 220;
+              M 0 200 Q 200 240, 400 180 T 800 220 T 1200 190;
+              M 0 220 Q 200 160, 400 210 T 800 190 T 1200 220"/>
+  </path>
+
+  <path d="M 0 90 Q 300 40, 600 95 T 1200 80" fill="none" stroke="url(#lineGrad2)" stroke-width="2">
+    <animate attributeName="d" dur="10s" repeatCount="indefinite"
+      values="M 0 90 Q 300 40, 600 95 T 1200 80;
+              M 0 70 Q 300 120, 600 65 T 1200 100;
+              M 0 90 Q 300 40, 600 95 T 1200 80"/>
+  </path>
+
+  <!-- Animated Data Packets -->
+  <circle r="4" fill="#38bdf8" filter="url(#glow)">
+    <animateMotion dur="5s" repeatCount="indefinite" path="M 0 220 Q 200 160, 400 210 T 800 190 T 1200 220"/>
+  </circle>
+  <circle r="3.5" fill="#34d399" filter="url(#glow)">
+    <animateMotion dur="6.5s" repeatCount="indefinite" path="M 0 90 Q 300 40, 600 95 T 1200 80"/>
+  </circle>
+
+  <!-- Animated Bar Chart Accent (Right Side Background) -->
+  <g fill="#38bdf8" opacity="0.2">
+    <rect x="1040" y="210" width="14" height="60" rx="3">
+      <animate attributeName="height" values="40;75;40" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="230;195;230" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1064" y="190" width="14" height="80" rx="3">
+      <animate attributeName="height" values="65;95;65" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="205;175;205" dur="3.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1088" y="220" width="14" height="50" rx="3">
+      <animate attributeName="height" values="50;85;50" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="220;185;220" dur="2.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1112" y="180" width="14" height="90" rx="3">
+      <animate attributeName="height" values="70;105;70" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="200;165;200" dur="4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Foreground Title & Subtitle (Always on top, never occluded) -->
+  <g>
+    <rect x="70" y="72" width="1060" height="156" rx="14" fill="#0a0f1e" fill-opacity="0.78" stroke="#334155" stroke-width="1"/>
+    <text x="600" y="138" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#f8fafc" letter-spacing="0.5">
+      Awesome Web &amp; Network Traffic Analytics
+    </text>
+    <text x="600" y="182" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#94a3b8">
+      Curated List of SaaS Products &amp; Open-Source GitHub Projects • Web, Product &amp; Network Observability
+    </text>
+  </g>
+</svg>
